@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Injection Molding Tonnage & Shot Size Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Injection Molding Calculator</h1>
+      <p>Estimasi Clamping Force (Tonnage) & Kapasitas Barrel Mesin</p>
+    </header>
+
+    <main class="grid-layout">
+      <!-- Bagian Input Parameter -->
+      <section class="card">
+        <h2>Parameter Produk & Mold</h2>
+        <form id="calc-form">
+          <div class="form-group">
+            <label for="material">Jenis Material Plastik (Resin)</label>
+            <select id="material" required>
+              <option value="PP">Polypropylene (PP) - 350 kgf/cm²</option>
+              <option value="PE">Polyethylene (HDPE/LDPE) - 350 kgf/cm²</option>
+              <option value="ABS">ABS - 450 kgf/cm²</option>
+              <option value="PS">Polystyrene (PS) - 400 kgf/cm²</option>
+              <option value="POM">Acetal (POM) - 600 kgf/cm²</option>
+              <option value="PA6">Nylon (PA6/PA66) - 650 kgf/cm²</option>
+              <option value="PC">Polycarbonate (PC) - 700 kgf/cm²</option>
+              <option value="PCABS">PC/ABS Blend - 650 kgf/cm²</option>
+              <option value="PMMA">Acrylic (PMMA) - 400 kgf/cm²</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="projected-area">Projected Area per Cavity (cm²)</label>
+            <input type="number" id="projected-area" step="0.01" min="0.1" placeholder="Contoh: 45.5" required>
+          </div>
+
+          <div class="form-group">
+            <label for="runner-area">Projected Area Runner (cm²)</label>
+            <input type="number" id="runner-area" step="0.01" min="0" value="0" placeholder="0 jika Hot Runner">
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="cavities">Jumlah Cavity</label>
+              <input type="number" id="cavities" min="1" value="1" required>
+            </div>
+            <div class="form-group">
+              <label for="safety-factor">Safety Factor (%)</label>
+              <input type="number" id="safety-factor" min="0" max="50" value="15" required>
+            </div>
+          </div>
+
+          <hr>
+          <h2>Parameter Shot Size & Mesin</h2>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="part-weight">Berat 1 Part (gram)</label>
+              <input type="number" id="part-weight" step="0.01" min="0.1" placeholder="Contoh: 12.5" required>
+            </div>
+            <div class="form-group">
+              <label for="runner-weight">Berat Runner (gram)</label>
+              <input type="number" id="runner-weight" step="0.01" min="0" value="0">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="max-shot">Kapasitas Max Shot Mesin (gram PS)</label>
+            <input type="number" id="max-shot" step="1" min="1" placeholder="Contoh: 250" required>
+          </div>
+
+          <button type="submit" class="btn-primary">Hitung Kebutuhan Mesin</button>
+        </form>
+      </section>
+
+      <!-- Bagian Hasil Perhitungan -->
+      <section class="card result-card">
+        <h2>Hasil Kalkulasi Engineering</h2>
+        
+        <div class="result-box">
+          <span class="label">Total Projected Area</span>
+          <strong id="res-area">0 cm²</strong>
+        </div>
+
+        <div class="result-box highlight">
+          <span class="label">Rekomendasi Clamping Force</span>
+          <strong id="res-tonnage">0 Ton</strong>
+          <small id="res-raw-tonnage">Tanpa safety factor: 0 Ton</small>
+        </div>
+
+        <div class="result-box">
+          <span class="label">Total Shot Weight</span>
+          <strong id="res-shot-weight">0 gram</strong>
+        </div>
+
+        <div class="result-box">
+          <span class="label">Utilisasi Kapasitas Barrel (Ideal: 20% - 80%)</span>
+          <strong id="res-barrel-usage">0%</strong>
+          <div id="barrel-status" class="status-badge">Masukkan data untuk melihat status</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
